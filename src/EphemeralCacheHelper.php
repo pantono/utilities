@@ -6,12 +6,13 @@ namespace Pantono\Utilities;
 
 class EphemeralCacheHelper
 {
+    private static int $generation = 0;
     /**
      * @var array<string, mixed>
      */
     public static array $cache = [];
 
-    public static function get(string $key):mixed
+    public static function get(string $key): mixed
     {
         return self::$cache[$key] ?? null;
     }
@@ -37,8 +38,20 @@ class EphemeralCacheHelper
         }
     }
 
+
+    public static function generation(): int
+    {
+        return self::$generation;
+    }
+
+    public static function invalidate(): void
+    {
+        self::$generation++;
+    }
+
     public static function clearAllCache(): void
     {
         self::$cache = [];
+        self::$generation++;
     }
 }
